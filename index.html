@@ -263,6 +263,21 @@ body.hub-open .hero-bar{padding-bottom:6px}
 .d-links a:hover{color:var(--maroon);padding-left:8px}
 .d-links a.on{color:var(--maroon);font-weight:700}
 .d-links a.on::after{content:"";display:block;width:34px;height:2px;margin-top:5px;background:var(--gold)}
+.d-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 2px;border:0;background:none;cursor:pointer;
+  font-family:Cinzel,serif;font-size:17px;letter-spacing:.04em;color:var(--ink);text-align:start;transition:color .2s}
+.d-toggle:hover,.d-sub.open .d-toggle{color:var(--maroon)}
+.d-toggle i{position:relative;flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);transition:transform .35s var(--ease),background .25s}
+.d-toggle i::before,.d-toggle i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;margin:-.8px 0 0 -5px;background:var(--maroon);transition:transform .35s var(--ease)}
+.d-toggle i::after{transform:rotate(90deg)}
+.d-sub.open .d-toggle i{background:var(--maroon);border-color:var(--maroon)}
+.d-sub.open .d-toggle i::before,.d-sub.open .d-toggle i::after{background:#fff}
+.d-sub.open .d-toggle i::after{transform:rotate(0)}
+.d-subs{list-style:none;margin:0;padding:0;padding-inline-start:14px;border-inline-start:2px solid var(--gold-l);margin-inline-start:4px;
+  max-height:0;overflow:hidden;transition:max-height .4s var(--ease),margin .4s var(--ease)}
+.d-sub.open .d-subs{max-height:260px;margin-bottom:12px}
+.d-links .d-subs li{border-bottom:0}
+.d-links .d-subs a{padding:9px 2px;font-size:15px;color:#5a4a3e}
+.d-links .d-subs a:hover,.d-links .d-subs a.on{color:var(--maroon)}
 .d-foot{margin-top:auto;padding-top:24px;font-size:12px;line-height:1.6;color:#7a6a5c}
 body.menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#drawer,#drawer-shade,.d-links li{transition:none}}
@@ -357,7 +372,7 @@ html[dir=rtl] .team-row .by{direction:rtl}
 
 /* ===== Right-to-left (Kurdish, Arabic) ===== */
 html[dir=rtl] body *{font-family:"Noto Sans Arabic",Inter,sans-serif!important;letter-spacing:0!important}
-html[dir=rtl] body h1,html[dir=rtl] body h2,html[dir=rtl] body h3,html[dir=rtl] body .d-links a,html[dir=rtl] body .w-big,html[dir=rtl] body .cx-menu .t b,
+html[dir=rtl] body h1,html[dir=rtl] body h2,html[dir=rtl] body h3,html[dir=rtl] body .d-links a,html[dir=rtl] body .d-toggle,html[dir=rtl] body .w-big,html[dir=rtl] body .cx-menu .t b,
 html[dir=rtl] body .cost-sum b,html[dir=rtl] body .brand .brand-name,html[dir=rtl] body .tl-stage h3{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif!important}
 html[dir=rtl] .cost-sum b{font-size:clamp(16px,2.1vw,20px);line-height:1.6}
 html[dir=rtl] .cx-menu .t b{font-size:clamp(13px,1.45vw,16px);line-height:1.45}
@@ -758,13 +773,20 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
   <img class="d-logo" src="img/logo.png" alt="Shahan Schools &amp; Kindergarten">
   <ul class="d-links">
     <li><a href="#" data-t>Home</a></li>
-    <li><a href="#hub" data-t>Explore the Project</a></li>
+    <li class="d-sub">
+      <button type="button" class="d-toggle" aria-expanded="false" aria-controls="d-subs"><span data-t>Explore the Project</span><i aria-hidden="true"></i></button>
+      <ul class="d-subs" id="d-subs">
+        <li><a href="#exterior" data-t>Exterior</a></li>
+        <li><a href="#interior" data-t>Interior</a></li>
+        <li><a href="#shop-drawing" data-t>Shop Drawing</a></li>
+        <li><a href="#construction" data-t>Construction Stages</a></li>
+      </ul>
+    </li>
     <li><a href="#about" data-t>About the School</a></li>
     <li><a href="#weekly" class="d-hot" data-t>Weekly Updates</a></li>
     <li><a href="#location" data-t>Location</a></li>
   </ul>
-  <div class="d-lang"><a href="?lang=en" data-l="en">English</a><a href="?lang=ku" data-l="ku" dir="rtl">کوردی</a><a href="?lang=ar" data-l="ar" dir="rtl">العربية</a></div>
-  <p class="d-foot"><span data-t>Shahan Schools &amp; Kindergarten</span><br><span data-t>New Campus · Erbil</span><span class="d-dev" data-t>Website developed by Arch. Muhammad Mudhafer</span></p>
+  <p class="d-foot"><span data-t>Shahan Schools &amp; Kindergarten</span><br><span data-t>New Campus · Erbil</span></p>
 </aside>
 <div id="welcome" aria-live="polite" hidden>
   <div class="w-card">
@@ -2534,6 +2556,10 @@ const sections = [...document.querySelectorAll("#about,#weekly,#exterior,#interi
   shade.addEventListener("click", () => setMenu(false));
   addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) setMenu(false); });
   dLinks.forEach(a => a.addEventListener("click", () => setMenu(false)));
+  const dSub = drawer.querySelector(".d-sub"), dToggle = dSub.querySelector(".d-toggle");
+  const openSub = open => { dSub.classList.toggle("open", open); dToggle.setAttribute("aria-expanded", String(open)); };
+  dToggle.addEventListener("click", () => openSub(!dSub.classList.contains("open")));
+  mBtn.addEventListener("click", () => openSub(!!dSub.querySelector(".d-subs a.on")));
   addEventListener("hashchange", markMenu);
 
   /* "Explore the Project" scrolls down to the cards, even when the address already says #hub */

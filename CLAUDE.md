@@ -57,9 +57,9 @@ These are the scripts used to make the site's media. `tools/README.md` explains 
 - `tools/photos/`: sort, deduplicate and convert site photos and renders into web JPGs and thumbnails.
 - `tools/drawings/`: turn the DXF into sheet images, using AutoCAD COM plotting.
 
-- Developer line "Website developed by Arch. Muhammad Mudhafer" sits at the bottom of the ☰ side menu (not in the footer). Home blocks (banner, weekly card, section cards, team) share the same width: 1060px content, 20px side gutter (16px on phones).
+- No "Website developed by" line anywhere (owner removed it), and the ☰ side menu has no language buttons (only the top-left language button switches language). Home blocks (banner, weekly card, section cards, team) share the same width: 1060px content, 20px side gutter (16px on phones).
 - Entry page (no hash) shows only the logo + banner (and the team/footer below). The section cards open as their own page at `#hub` ("Explore the Project"); the Exterior card uses render 05 so it differs from the banner (render 01).
-- Side menu (☰) lists only: Home, Explore the Project, About the School, Weekly Updates, Location. The design sections are reached from the Explore page and the top nav.
+- Side menu (☰): Home, Explore the Project (a +/− toggle that opens Exterior, Interior, Shop Drawing, Construction Stages inside the menu; it opens by itself when one of them is the current page), About the School, Weekly Updates, Location.
 - About the School shows two photos: `img/about/campus.jpg` (first campus) and `img/about/classroom.jpg`.
 - Cost is hidden from the visitor's way through the site (no Explore card, no nav link); the #cost page still exists. Location is only in the ☰ side menu, not in the top nav. Explore shows 4 cards in a 2×2 grid.
 - Weekly updates: `weekPhotos(folder, [captions])` — each caption is { en/ku/ar: [title, report] } and shows as a numbered report under the photo. Week 1 = 22–28 Nov 2026 (6 photos in img/weekly/w01).
