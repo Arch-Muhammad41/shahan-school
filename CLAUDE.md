@@ -12,7 +12,7 @@ The owner is the project's architect. They write in Kurdish (Sorani), so reply i
 - Everything lives in **`index.html`**: CSS, HTML and JS in one file. There is no build step and no framework.
 - Publishing: `git add -A`, then `git commit`, then `git push`. GitHub Pages updates in about 1 minute. Check the live URL after every push.
 - Local preview: `python -m http.server 8768 --directory .`, then open http://localhost:8768. The local server cannot seek in video (no Range support), so test video seeking on the live site.
-- Keep every file under 100 MB, because GitHub refuses larger files. The film is about 71 MB, and `.git` is already about 340 MB, so compress big media before adding it.
+- Keep every file under 100 MB, because GitHub refuses larger files. The film is about 84 MB, and `.git` is already about 340 MB, so compress big media before adding it.
 
 ## Page structure
 1. Intro: logo animation and generated music, plus the credits.
@@ -28,7 +28,7 @@ The owner is the project's architect. They write in Kurdish (Sorani), so reply i
 | Shop drawings | `DRAWINGS`, `DRAWING_TABS` (tabs → areas → `pick` = 1-based numbers in DRAWINGS) | `img/drawings/NNN.jpg` (+ `thumb/`) |
 | Construction stages | `STAGES` (uses `photos(folder, count)`) | `img/construction/<folder>/NN.jpg` (+ `thumb/`) |
 | Design vs Today slider | `COMPARE` | `img/compare/N-design.jpg`, `N-site.jpg` |
-| Construction film | `FILM` + `video/film-chapters.json` | `video/construction-film.mp4` (+ `.jpg` poster) |
+| Construction film | `FILM` + `video/film-chapters.json` (5 chapters since 2026-12-03, built with `tools/film/extend_film.py`) | `video/construction-film.mp4` (+ `.jpg` poster), about 7 min / 84 MB |
 | Progress | `PROGRESS` (estimated percentages, `asOf`) | |
 | Weekly updates (`#weekly`, newest last) | `WEEKLY` (`week`, `from`, `to`, `title`/`notes` per language, `photos: weekPhotos(folder, n)`) | `img/weekly/<folder>/NN.jpg` (+ `thumb/`) |
 | Maps | `LOCATIONS.newCampus` (empty until the owner sends it) and `LOCATIONS.firstCampus` (Google place "Shahan Schools & Kindergarten, Pirmam St, Erbil" + the owner's share link) | |
@@ -64,3 +64,4 @@ These are the scripts used to make the site's media. `tools/README.md` explains 
 - Cost is hidden from the visitor's way through the site (no Explore card, no nav link); the #cost page still exists. Location is only in the ☰ side menu, not in the top nav. Explore shows 4 cards in a 2×2 grid.
 - Weekly updates: `weekPhotos(folder, [captions])` — each caption is { en/ku/ar: [title, report] } and shows as a numbered report under the photo. Week 1 = 22–28 Nov 2026 (6 photos in img/weekly/w01).
 - Careful: function declarations inside { } blocks leak to the whole script (sloppy mode). A block's `function show()` once replaced the lightbox's `show()`; give block functions unique names.
+- 2026-12-03 batch (Desktop/New folder): 19 photos added to stages s4, s5, s6, ext with tools/photos/place_dec.py; 20 videos added to the film (older Nov 2025 to Jun 2026 clips slotted into chapters 2-4, the 3 Dec 2026 clips form chapter 5).

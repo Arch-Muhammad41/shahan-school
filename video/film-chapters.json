@@ -1,26 +1,32 @@
 [
  {
   "n": 1,
+  "t": 4.0,
   "title": "Site Preparation & Foundations",
-  "dates": "July – September 2025",
-  "t": 4.0
+  "dates": "July – September 2025"
  },
  {
   "n": 2,
+  "t": 74.0,
   "title": "Basement & Ground Floor",
-  "dates": "September – November 2025",
-  "t": 73.5
+  "dates": "September – November 2025"
  },
  {
   "n": 3,
+  "t": 193.53,
   "title": "The Frame Rises",
-  "dates": "December 2025 – March 2026",
-  "t": 173.0
+  "dates": "December 2025 – March 2026"
  },
  {
   "n": 4,
+  "t": 302.33,
   "title": "Walls, Services & Façade",
-  "dates": "April 2026 – Today",
-  "t": 260.5
+  "dates": "April – November 2026"
+ },
+ {
+  "n": 5,
+  "t": 365.7,
+  "title": "Finishes & Building Services",
+  "dates": "December 2026"
  }
 ]

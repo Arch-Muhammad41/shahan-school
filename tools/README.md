@@ -8,11 +8,13 @@ FFmpeg is installed with winget under `%LOCALAPPDATA%\Microsoft\WinGet\Packages\
 1. `scan_videos.py <video folders...> <out dir>`: lists every site video with its date, length and a frame, and writes `videos.json` and contact sheets.
 2. `make_film.py <ffmpeg.exe> <videos.json> <work dir> <site dir>`: builds `video/construction-film.mp4`, the poster, and `video/film-chapters.json`.
    - `SHOTS` = (index in videos.json, caption, month). `CHAPTERS` = (first shot index, title, dates). `SEG` = seconds per shot.
+3. `extend_film.py <ffmpeg.exe> <new video folder> <work dir> <site dir>`: adds new videos to the **existing** film (the original source list is gone). It cuts the old film at its fades (`CUTS`, measured from frame brightness), slots the new dated clips in where they belong, adds a chapter before the end card, rebuilds the music and writes a web-ready film + `film-chapters.json` into the work dir. Check them, then copy both into `video/`. Next time, set `CUTS` from the current film (every clip fades to black, so the dark frames mark the joins).
    - Then compress it for the web (the result must stay under 100 MB):
      `ffmpeg -i construction-film.mp4 -c:v libx264 -preset slow -crf 28 -maxrate 2.5M -bufsize 5M -pix_fmt yuv420p -c:a aac -b:a 112k -movflags +faststart film-web.mp4`
 
 ## photos/
 - `scan_big.py`: scores sharpness, drops near-duplicates, and writes contact sheets.
+- `place_dec.py <photo folder> <site dir>`: adds the December 2026 photos to the end of their stage folders (newest last). Copy it for the next batch; afterwards raise the counts in `STAGES` (`photos("s4", 26)` …) in `index.html`.
 - `place_stages.py`, `place_late.py`: sort the chosen photos into the stage folders by capture date (EXIF or filename), and write the web JPGs and thumbnails.
 - `conv_photos.py`, `place_renders.py`, `pdf_extract2.py`: convert photos and pull render images out of PDFs (only pages without text).
 - `review.py`, `dedupe3.py`: contact sheets and duplicate checks.

@@ -618,7 +618,7 @@ figcaption{padding:8px 10px;font-size:13px;font-weight:600}
 .cx-menu.picked button::after{background:linear-gradient(90deg,rgba(40,10,20,.85),rgba(40,10,20,.5))}
 .cx-hint{text-align:center;color:#9a8a7a;font-size:13px;margin:4px 0 0}
 .cx-pane{display:none}.cx-pane.on{display:block;animation:figIn .55s var(--ease) both}
-.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
 .chapters button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:.25s var(--ease)}
 .chapters button small{display:block;font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase}
 .chapters button b{display:block;font-size:13px;margin:2px 0}
@@ -894,7 +894,7 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
   <section id="construction">
     <div class="head"><span class="num">04</span><h2 data-t>Construction Stages</h2><p data-t>From groundbreaking to handover</p></div>
     <div class="cx-menu" id="cx-menu">
-      <button type="button" data-pane="video-block"><span class="bg" style="background-image:url('video/construction-film.jpg')"></span><span class="ic">▶</span><span class="t"><b data-t>Construction Film</b><small data-t>The whole build in four chapters</small></span></button>
+      <button type="button" data-pane="video-block"><span class="bg" style="background-image:url('video/construction-film.jpg')"></span><span class="ic">▶</span><span class="t"><b data-t>Construction Film</b><small data-t>The whole build in five chapters</small></span></button>
       <button type="button" data-pane="compare-block"><span class="bg" style="background-image:url('img/compare/1-design.jpg')"></span><span class="ic">⟷</span><span class="t"><b data-t>Design vs Today</b><small data-t>The render beside the site</small></span></button>
       <button type="button" data-pane="progress-block"><span class="bg" style="background-image:url('img/construction/s4/thumb/01.jpg')"></span><span class="ic">%</span><span class="t"><b data-t>Project Progress</b><small data-t>Progress of every stage</small></span></button>
       <button type="button" data-pane="stages-block"><span class="bg" style="background-image:url('img/construction/s2/thumb/09.jpg')"></span><span class="ic">▦</span><span class="t"><b data-t>Stages &amp; Site Photos</b><small id="cx-stage-sub">Every stage, in date order</small></span></button>
@@ -1049,7 +1049,7 @@ const I18N = {
     "Architectural, finishes, structural & mechanical drawings": "نەخشەکانی تەلارسازی، تەواوکاری، ستراکچەر و میکانیکی",
     "From groundbreaking to handover": "لە دەستپێکردنەوە تا ڕادەستکردن",
     "Construction Film": "فیلمی دروستکردن",
-    "The whole build in four chapters": "هەموو دروستکردنەکە لە چوار بەشدا",
+    "The whole build in five chapters": "هەموو دروستکردنەکە لە پێنج بەشدا",
     "Design vs Today": "دیزاین بەرامبەر ئەمڕۆ",
     "The render beside the site": "ڕێندەر لە تەنیشت سایتەکە",
     "Project Progress": "پێشکەوتنی پڕۆژە",
@@ -1158,6 +1158,7 @@ const I18N = {
     "Corner block": "بلۆکی گۆشە", "Classroom wing": "باڵی پۆلەکان", "Whole site": "هەموو سایتەکە",
     "Site Preparation & Foundations": "ئامادەکردنی سایت و بناغە", "Basement & Ground Floor": "ژێرزەمین و نهۆمی زەوی",
     "The Frame Rises": "بەرزبوونەوەی چوارچێوە", "Walls, Services & Façade": "دیوار، خزمەتگوزارییەکان و ڕووکار",
+    "Finishes & Building Services": "تەواوکاری و خزمەتگوزارییەکانی بینا",
     // cost phases
     "Site Preparation & Earthworks": "ئامادەکردنی سایت و کاری خۆڵ", "Foundations & Basement": "بناغە و ژێرزەمین",
     "Superstructure — Columns, Beams & Slabs": "ستراکچەری سەرەوە — کۆڵەکە، بیم و سلاب", "Masonry & Building Shell": "بلۆک و بیناکە",
@@ -1224,7 +1225,7 @@ const I18N = {
     "Architectural, finishes, structural & mechanical drawings": "المخططات المعمارية والتشطيبات والإنشائية والميكانيكية",
     "From groundbreaking to handover": "من وضع الأساس حتى التسليم",
     "Construction Film": "فيلم البناء",
-    "The whole build in four chapters": "البناء كاملاً في أربعة فصول",
+    "The whole build in five chapters": "البناء كاملاً في خمسة فصول",
     "Design vs Today": "التصميم مقابل اليوم",
     "The render beside the site": "التصميم بجانب الموقع",
     "Project Progress": "تقدّم المشروع",
@@ -1330,6 +1331,7 @@ const I18N = {
     "Corner block": "المبنى الركني", "Classroom wing": "جناح الصفوف", "Whole site": "الموقع بالكامل",
     "Site Preparation & Foundations": "تهيئة الموقع والأساسات", "Basement & Ground Floor": "الطابق السفلي والأرضي",
     "The Frame Rises": "ارتفاع الهيكل", "Walls, Services & Façade": "الجدران والخدمات والواجهة",
+    "Finishes & Building Services": "التشطيبات وخدمات المبنى",
     "Site Preparation & Earthworks": "تهيئة الموقع وأعمال الحفر والردم", "Foundations & Basement": "الأساسات والطابق السفلي",
     "Superstructure — Columns, Beams & Slabs": "الهيكل العلوي — الأعمدة والجسور والبلاطات", "Masonry & Building Shell": "أعمال البناء والهيكل",
     "Roofing & Waterproofing": "السقوف والعزل المائي", "Mechanical Works — HVAC, Plumbing & Fire": "الأعمال الميكانيكية — التكييف والصحية والحريق",
@@ -1974,21 +1976,21 @@ const STAGES = [
   { title: "Building Shell Development", status: "current", date: "January – November 2026",
     note: "Developing the school from its structural frame: block walls, partitions, steel roof framing and openings.",
     images: photos("s3", 21) },
-  { title: "Exterior Finishing", status: "current", date: "June – November 2026",
+  { title: "Exterior Finishing", status: "current", date: "June – December 2026",
     note: "Façade cladding, stone and paint, and the main entrance.",
-    images: photos("s4", 21) },
+    images: photos("s4", 26) },
   { title: "Windows & Curtain Wall", status: "current", date: "June – November 2026",
     note: "Aluminium windows and aluminium curtain-wall system: profiles, frames and glazing of the façade openings.",
     images: photos("win", 7) },
-  { title: "Interior Finishing", status: "current", date: "June – November 2026",
+  { title: "Interior Finishing", status: "current", date: "June – December 2026",
     note: "Plastering, floor screed, gypsum false ceilings, paint, doors and the fit-out of classrooms, labs and halls.",
-    images: photos("s5", 21) },
-  { title: "Mechanical & Electrical Works", status: "current", date: "May – November 2026",
+    images: photos("s5", 26) },
+  { title: "Mechanical & Electrical Works", status: "current", date: "May – December 2026",
     note: "HVAC ducts and units, plumbing and drainage, fire fighting, cable trays, power, lighting and low-current systems.",
-    images: photos("s6", 24) },
-  { title: "External Works & Site Development", status: "current", date: "December 2025 – November 2026",
+    images: photos("s6", 31) },
+  { title: "External Works & Site Development", status: "current", date: "December 2025 – December 2026",
     note: "Site access road, boundary wall and fence foundations, earthworks, drainage, ramps and channels, courtyards and landscape.",
-    images: photos("ext", 16) },
+    images: photos("ext", 18) },
 ];
 
 /* ---------- SOUND: intro music + click sounds, generated live with Web Audio ---------- */
@@ -2659,6 +2661,25 @@ const WEEKLY = [
         ku: ["شوێنی مەسعەد", "قاڵبی تەختە بۆ دیوارەکانی شوێنی مەسعەدی بەرزکەرەوە."],
         ar: ["بئر المصعد", "قوالب خشبية لجدران بئر المصعد."] };
       return weekPhotos("w01", [facade, facade, ceiling, ceiling, cables, elevator]);
+    })(),
+  },
+  {
+    week: 2, from: "2026-11-29", to: "2026-12-05",
+    title: { en: "Ceilings and electrical works", ku: "سەقف و کاری کارەبا", ar: "الأسقف والأعمال الكهربائية" },
+    photos: (() => {
+      const framing = {
+        en: ["Ceiling framing", "Steel grid for the suspended ceilings in the halls and rooms."],
+        ku: ["چوارچێوەی سەقف", "تۆڕی ئاسنی سەقفی هەڵواسراو لە هۆڵ و ژوورەکان."],
+        ar: ["هيكل الأسقف", "الهيكل الحديدي للأسقف المعلّقة في القاعات والغرف."] };
+      const finish = {
+        en: ["Ceiling finishing", "Skim coat on the gypsum ceiling, with openings for the AC units and lights."],
+        ku: ["تەواوکاری سەقف", "ماستیک لەسەر سەقفی جبس، لەگەڵ شوێنی فێنککەرەوە و ڕووناکی."],
+        ar: ["تشطيب السقف", "معجون على السقف الجبسي، مع فتحات للتكييف والإنارة."] };
+      const panel = {
+        en: ["Main switchboard", "Installing the busbar above the main electrical switchboard."],
+        ku: ["تابلۆی سەرەکی کارەبا", "دانانی باسبار لە سەرووی تابلۆی سەرەکی کارەبا."],
+        ar: ["اللوحة الكهربائية الرئيسية", "تركيب قضبان التوزيع فوق اللوحة الكهربائية الرئيسية."] };
+      return weekPhotos("w02", [framing, framing, finish, panel]);
     })(),
   },
 ];
