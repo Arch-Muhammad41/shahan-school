@@ -363,22 +363,13 @@ html[dir=rtl] .team-row .by{direction:rtl}
 .loc-ph b{color:var(--maroon);font-size:16px}
 .loc-ph small{color:#7a6a5c;font-size:13px}
 .loc-info{display:flex;flex-direction:column;gap:12px}
-/* ===== Contact ===== */
-.ct-grid{display:grid;grid-template-columns:3fr 2fr;gap:16px}
-.ct-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 20px rgba(42,29,34,.06)}
-.ct-card.main{background:linear-gradient(150deg,#b8344f,var(--maroon) 45%,var(--maroon-d));border:0;color:#fff;box-shadow:0 14px 32px rgba(110,26,49,.25)}
-.ct-card small{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7f55;margin-bottom:12px}
-.ct-card.main small{color:var(--gold-l)}
-.ct-phones{display:grid;gap:10px}
-.ct-phone{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(227,207,138,.35);color:#fff;text-decoration:none;font-size:18px;font-weight:700;letter-spacing:.5px;transition:background .25s}
-.ct-phone:hover{background:rgba(255,255,255,.2)}
-.ct-phone svg{width:22px;height:22px;flex:0 0 auto;color:var(--gold-l)}
-.ct-card b{display:block;color:var(--maroon);font-size:15px;margin-top:6px}
-.ct-card p{margin:2px 0 12px;color:#5a4a3e;font-size:14px;line-height:1.6}
-.ct-card .ab-link{background:var(--maroon);color:#fff;margin-top:4px}
-footer .ft-contact{display:block;margin-bottom:6px;font-weight:600}
-footer .ft-contact a{color:var(--maroon);text-decoration:none}
-@media (max-width:760px){.ct-grid{grid-template-columns:1fr}}
+/* ===== Phone numbers (side menu only) ===== */
+.d-phones{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.d-phones small{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7f55;margin-bottom:2px}
+.d-phones a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:#f6efe0;transition:background .2s}
+.d-phones a:hover{background:#ead9b8;color:var(--maroon)}
+.d-phones svg{width:18px;height:18px;flex:0 0 auto;color:var(--maroon)}
+html[dir=rtl] .d-phones a span{direction:ltr;unicode-bidi:isolate}
 .loc-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .loc-card.main{background:linear-gradient(160deg,var(--maroon),var(--maroon-d));border:0;color:#fff}
 .loc-card small{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7f55;margin-bottom:6px}
@@ -810,8 +801,13 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
     <li><a href="#about" data-t>About the School</a></li>
     <li><a href="#weekly" class="d-hot" data-t>Weekly Updates</a></li>
     <li><a href="#location" data-t>Location</a></li>
-    <li><a href="#contact" data-t>Contact</a></li>
   </ul>
+  <div class="d-phones" aria-label="Phone">
+    <small data-t>Phone</small>
+      <a href="tel:+9647514662313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 466 23 13</span></a>
+      <a href="tel:+9647514442313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 444 23 13</span></a>
+      <a href="tel:+9647510075836"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 0075 836</span></a>
+  </div>
   <p class="d-foot"><span data-t>Shahan Schools &amp; Kindergarten</span><br><span data-t>New Campus · Erbil</span></p>
 </aside>
 <div id="welcome" aria-live="polite" hidden>
@@ -985,28 +981,6 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
       </div>
     </div>
   </section>
-
-  <section id="contact">
-    <div class="head"><span class="num">08</span><h2 data-t>Contact</h2><p data-t>Get in touch with Shahan Schools &amp; Kindergarten</p></div>
-    <div class="ct-grid">
-      <div class="ct-card main">
-        <small data-t>Phone</small>
-        <div class="ct-phones">
-          <a class="ct-phone" href="tel:+9647514662313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 466 23 13</span></a>
-          <a class="ct-phone" href="tel:+9647514442313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 444 23 13</span></a>
-          <a class="ct-phone" href="tel:+9647510075836"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 0075 836</span></a>
-        </div>
-      </div>
-      <div class="ct-card">
-        <small data-t>Address</small>
-        <b data-t>First Campus</b>
-        <p data-t>Future City, Masif Road, Erbil</p>
-        <b data-t>New Campus</b>
-        <p data-t>Opposite Aram Village 2, Erbil, Kurdistan Region, Iraq</p>
-        <a class="ab-link" href="#location"><span data-t>Location</span><i>→</i></a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <section class="team" aria-labelledby="team-title">
@@ -1020,7 +994,7 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
     </div>
   </div>
 </section>
-<footer><span class="ft-contact"><a href="tel:+9647514662313" dir="ltr">0751 466 23 13</a> · <a href="#contact" data-t>Contact</a></span><span data-t>© Shahan Schools &amp; Kindergarten · Design by Arch. Muhammad Mudhafer</span><button id="replay" data-t>Replay intro</button></footer>
+<footer><span data-t>© Shahan Schools &amp; Kindergarten · Design by Arch. Muhammad Mudhafer</span><button id="replay" data-t>Replay intro</button></footer>
 <div class="band"></div>
 
 <div id="lb" aria-hidden="true">
@@ -2549,7 +2523,7 @@ lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - 
 
 /* ---------- ACTIVE NAV ---------- */
 const links = [...document.querySelectorAll("nav a")];
-const sections = [...document.querySelectorAll("#about,#weekly,#exterior,#interior,#shop-drawing,#construction,#cost,#location,#contact")];
+const sections = [...document.querySelectorAll("#about,#weekly,#exterior,#interior,#shop-drawing,#construction,#cost,#location")];
 /* ---------- HOME HUB + ONE SECTION AT A TIME ----------
    No hash  -> home (hero + section cards)
    #exterior, #interior, #shop-drawing, #construction, #cost -> only that section */
