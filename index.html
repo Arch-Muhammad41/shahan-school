@@ -7,11 +7,17 @@
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <meta name="theme-color" content="#a22948">
-<meta name="description" content="Shahan Schools & Kindergarten — exterior and interior renders, shop drawings and construction stages. Prepared by Arch. Muhammad Mudhafer, supervised by Home Engineering, project manager Eng. Sherzad Jahfar, site manager Eng. Ako Ahmed.">
+<meta name="description" content="Shahan Schools & Kindergarten, new campus in Erbil — designs, construction stages, the construction film and weekly site updates. English · کوردی · العربية.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Shahan School Project">
-<meta property="og:description" content="Exterior · Interior · Shop Drawing · Construction Stages">
-<meta property="og:image" content="https://arch-muhammad41.github.io/shahan-school/img/logo-share.jpg">
+<meta property="og:title" content="Shahan School Project · پڕۆژەی قوتابخانەی شاهان">
+<meta property="og:description" content="New campus in Erbil — designs, construction and weekly updates · لقی نوێ لە هەولێر — دیزاین، دروستکردن و گۆڕانکارییە هەفتانەکان">
+<meta property="og:image" content="https://arch-muhammad41.github.io/shahan-school/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ckb_IQ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_IQ">
+<meta name="twitter:image" content="https://arch-muhammad41.github.io/shahan-school/img/share.jpg">
 <meta property="og:url" content="https://arch-muhammad41.github.io/shahan-school/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -317,11 +323,14 @@ html[dir=rtl] .brand-kinds{font-size:clamp(14px,1.8vw,17px)}
 .hero-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,20,.05) 30%,rgba(40,10,20,.78) 100%)}
 .hb-in{position:relative;z-index:1;padding:clamp(24px,5vw,56px);color:#fff;max-width:760px}
 .hb-in > *{opacity:0;animation:up .8s var(--ease) forwards}
-.hb-in > :nth-child(1){animation-delay:.15s}.hb-in > :nth-child(2){animation-delay:.3s}.hb-in > :nth-child(3){animation-delay:.45s}.hb-in > :nth-child(4){animation-delay:.6s}
+.hb-in > :nth-child(1){animation-delay:.15s}.hb-in > :nth-child(2){animation-delay:.3s}.hb-in > :nth-child(3){animation-delay:.45s}.hb-in > :nth-child(4){animation-delay:.6s}.hb-in > :nth-child(5){animation-delay:.75s}
 .hb-kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold-l);border:1px solid rgba(227,207,138,.55);border-radius:999px;padding:5px 12px}
 .hb-in h1{margin:14px 0 8px;font-family:Cinzel,serif;font-size:clamp(30px,6vw,60px);line-height:1.1;letter-spacing:.04em;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.3)}
 .hb-in p{margin:0 0 22px;font-size:clamp(14px,1.8vw,17px);line-height:1.6;opacity:.92}
 .hb-btns{display:flex;flex-wrap:wrap;gap:10px}
+.hb-upd{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;font-weight:600;color:#f3e6c4;background:rgba(0,0,0,.28);border-radius:999px;padding:6px 12px;backdrop-filter:blur(4px)}
+.hb-upd:empty{display:none}
+.hb-upd::before{content:"";width:7px;height:7px;border-radius:50%;background:#6ee7a0;box-shadow:0 0 0 3px rgba(110,231,160,.25)}
 .hb-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;transition:.25s var(--ease)}
 .hb-btn i{font-style:normal;display:inline-block;transition:transform .25s var(--ease)}
 .hb-btn.primary{background:var(--maroon);color:#fff;box-shadow:0 8px 20px rgba(162,41,72,.35)}
@@ -354,6 +363,25 @@ html[dir=rtl] .team-row .by{direction:rtl}
 .loc-ph b{color:var(--maroon);font-size:16px}
 .loc-ph small{color:#7a6a5c;font-size:13px}
 .loc-info{display:flex;flex-direction:column;gap:12px}
+/* ===== Contact ===== */
+.ct-grid{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.ct-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 20px rgba(42,29,34,.06)}
+.ct-card.main{background:linear-gradient(150deg,#b8344f,var(--maroon) 45%,var(--maroon-d));border:0;color:#fff;box-shadow:0 14px 32px rgba(110,26,49,.25)}
+.ct-card small{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7f55;margin-bottom:12px}
+.ct-card.main small{color:var(--gold-l)}
+.ct-phones{display:grid;gap:10px}
+.ct-phone{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(227,207,138,.35);color:#fff;text-decoration:none;font-size:18px;font-weight:700;letter-spacing:.5px;transition:background .25s}
+.ct-phone:hover{background:rgba(255,255,255,.2)}
+.ct-phone svg{width:22px;height:22px;flex:0 0 auto;color:var(--gold-l)}
+.ct-wa{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:12px 20px;border-radius:999px;background:#fff;color:var(--maroon);font-weight:700;text-decoration:none;transition:transform .25s var(--ease)}
+.ct-wa:hover{transform:translateY(-2px)}
+.ct-wa svg{width:20px;height:20px;color:#25a244}
+.ct-card b{display:block;color:var(--maroon);font-size:15px;margin-top:6px}
+.ct-card p{margin:2px 0 12px;color:#5a4a3e;font-size:14px;line-height:1.6}
+.ct-card .ab-link{background:var(--maroon);color:#fff;margin-top:4px}
+footer .ft-contact{display:block;margin-bottom:6px;font-weight:600}
+footer .ft-contact a{color:var(--maroon);text-decoration:none}
+@media (max-width:760px){.ct-grid{grid-template-columns:1fr}}
 .loc-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .loc-card.main{background:linear-gradient(160deg,var(--maroon),var(--maroon-d));border:0;color:#fff}
 .loc-card small{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7f55;margin-bottom:6px}
@@ -785,6 +813,7 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
     <li><a href="#about" data-t>About the School</a></li>
     <li><a href="#weekly" class="d-hot" data-t>Weekly Updates</a></li>
     <li><a href="#location" data-t>Location</a></li>
+    <li><a href="#contact" data-t>Contact</a></li>
   </ul>
   <p class="d-foot"><span data-t>Shahan Schools &amp; Kindergarten</span><br><span data-t>New Campus · Erbil</span></p>
 </aside>
@@ -814,6 +843,7 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
       <div class="hb-btns">
         <a class="hb-btn primary" href="#hub"><span data-t>Explore the Project</span><i>→</i></a>
       </div>
+      <span class="hb-upd" id="last-upd"></span>
     </div>
   </div>
 </header>
@@ -958,6 +988,29 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
       </div>
     </div>
   </section>
+
+  <section id="contact">
+    <div class="head"><span class="num">08</span><h2 data-t>Contact</h2><p data-t>Get in touch with Shahan Schools &amp; Kindergarten</p></div>
+    <div class="ct-grid">
+      <div class="ct-card main">
+        <small data-t>Phone</small>
+        <div class="ct-phones">
+          <a class="ct-phone" href="tel:+9647514662313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 466 23 13</span></a>
+          <a class="ct-phone" href="tel:+9647514442313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 444 23 13</span></a>
+          <a class="ct-phone" href="tel:+9647510075836"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 0075 836</span></a>
+        </div>
+        <a class="ct-wa" href="https://wa.me/9647514662313" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg><span data-t>Chat on WhatsApp</span></a>
+      </div>
+      <div class="ct-card">
+        <small data-t>Address</small>
+        <b data-t>First Campus</b>
+        <p data-t>Future City, Masif Road, Erbil</p>
+        <b data-t>New Campus</b>
+        <p data-t>Opposite Aram Village 2, Erbil, Kurdistan Region, Iraq</p>
+        <a class="ab-link" href="#location"><span data-t>Location</span><i>→</i></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <section class="team" aria-labelledby="team-title">
@@ -971,7 +1024,7 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
     </div>
   </div>
 </section>
-<footer><span data-t>© Shahan Schools &amp; Kindergarten · Design by Arch. Muhammad Mudhafer</span><button id="replay" data-t>Replay intro</button></footer>
+<footer><span class="ft-contact"><a href="tel:+9647514662313" dir="ltr">0751 466 23 13</a> · <a href="https://wa.me/9647514662313" target="_blank" rel="noopener">WhatsApp</a> · <a href="#contact" data-t>Contact</a></span><span data-t>© Shahan Schools &amp; Kindergarten · Design by Arch. Muhammad Mudhafer</span><button id="replay" data-t>Replay intro</button></footer>
 <div class="band"></div>
 
 <div id="lb" aria-hidden="true">
@@ -1073,6 +1126,13 @@ const I18N = {
     "The exact map location will be added here.": "شوێنی ورد لەسەر نەخشە لێرە زیاد دەکرێت.",
     "Open in Google Maps": "لە Google Maps بیکەرەوە",
     "Weekly Updates": "گۆڕانکارییە هەفتانەکان",
+    "Contact": "پەیوەندی",
+    "Main entrance": "دەروازەی سەرەکی",
+    "Last update": "دوایین نوێکردنەوە",
+    "Get in touch with Shahan Schools & Kindergarten": "پەیوەندی بە قوتابخانە و باخچەی ساوایانی شاهانەوە بکە",
+    "Phone": "تەلەفۆن",
+    "Chat on WhatsApp": "لە WhatsApp نامە بنێرە",
+    "Address": "ناونیشان",
     "Inside our classrooms": "لە ناو پۆلەکانماندا",
     "Students": "قوتابی",
     "K–12": "باخچە – 12",
@@ -1249,6 +1309,13 @@ const I18N = {
     "The exact map location will be added here.": "سيُضاف الموقع الدقيق على الخريطة هنا.",
     "Open in Google Maps": "افتح في خرائط Google",
     "Weekly Updates": "التحديثات الأسبوعية",
+    "Contact": "اتصل بنا",
+    "Main entrance": "المدخل الرئيسي",
+    "Last update": "آخر تحديث",
+    "Get in touch with Shahan Schools & Kindergarten": "تواصل مع مدارس وروضة شاهان",
+    "Phone": "الهاتف",
+    "Chat on WhatsApp": "راسلنا على واتساب",
+    "Address": "العنوان",
     "Inside our classrooms": "داخل صفوفنا",
     "Students": "طالب",
     "K–12": "روضة – 12",
@@ -2272,6 +2339,7 @@ const COMPARE = [
   { design: "img/compare/1-design.jpg", site: "img/compare/1-site.jpg", name: "Corner block" },
   { design: "img/compare/2-design.jpg", site: "img/compare/2-site.jpg", name: "Classroom wing" },
   { design: "img/compare/3-design.jpg", site: "img/compare/3-site.jpg", name: "Whole site" },
+  { design: "img/compare/4-design.jpg", site: "img/compare/4-site.jpg", name: "Main entrance" },
 ];
 {
   const ba = document.getElementById("ba"), range = ba.querySelector(".ba-range"), dots = document.getElementById("ba-dots");
@@ -2296,7 +2364,9 @@ const COMPARE = [
 /* ---------- CONSTRUCTION FILM + CHAPTERS ---------- */
 const FILM = "video/construction-film.mp4";
 const cfilm = document.getElementById("cfilm");
-cfilm.src = FILM; cfilm.poster = "video/construction-film.jpg";
+// phones get a lighter 480p copy (about 34 MB instead of 84 MB); both are made from the same film
+const FILM_MOBILE = "video/construction-film-mobile.mp4";
+cfilm.src = matchMedia("(max-width: 760px)").matches || (navigator.connection && navigator.connection.saveData) ? FILM_MOBILE : FILM; cfilm.poster = "video/construction-film.jpg";
 fetch("video/film-chapters.json").then(r => r.ok ? r.json() : []).then(chs => {
   const box = document.getElementById("chapters");
   chs.forEach(c => {
@@ -2331,20 +2401,20 @@ document.getElementById("cx-stage-sub").textContent = tr("{n} stages · {m} phot
 /* ---------- PROGRESS ----------
    Fill in percentages when known, e.g.  overall: 68  and  "Structure": 100
    Until then the panel shows each stage's status only. */
-// Estimated from the site photos (November 2026). Overall = weighted by the usual share of each stage in a school building.
+// Estimated from the site photos and videos of 3 December 2026. Overall = weighted by the usual share of each stage in a school building.
 const PROGRESS = {
   estimated: true,
-  asOf: "November 2026",
+  asOf: "December 2026",
   stages: {
     "Site Preparation": 100,
     "Structure": 100,
     "Waterproofing & Backfilling": 100,
-    "Building Shell Development": 90,
-    "Exterior Finishing": 45,
-    "Windows & Curtain Wall": 35,
-    "Interior Finishing": 30,
-    "Mechanical & Electrical Works": 50,
-    "External Works & Site Development": 25,
+    "Building Shell Development": 95,
+    "Exterior Finishing": 55,
+    "Windows & Curtain Wall": 45,
+    "Interior Finishing": 40,
+    "Mechanical & Electrical Works": 60,
+    "External Works & Site Development": 30,
   },
   weights: {   // share of the whole job, %
     "Site Preparation": 5, "Structure": 30, "Waterproofing & Backfilling": 5, "Building Shell Development": 12,
@@ -2485,7 +2555,7 @@ lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - 
 
 /* ---------- ACTIVE NAV ---------- */
 const links = [...document.querySelectorAll("nav a")];
-const sections = [...document.querySelectorAll("#about,#weekly,#exterior,#interior,#shop-drawing,#construction,#cost,#location")];
+const sections = [...document.querySelectorAll("#about,#weekly,#exterior,#interior,#shop-drawing,#construction,#cost,#location,#contact")];
 /* ---------- HOME HUB + ONE SECTION AT A TIME ----------
    No hash  -> home (hero + section cards)
    #exterior, #interior, #shop-drawing, #construction, #cost -> only that section */
@@ -2621,6 +2691,13 @@ const LOCATIONS = {
   groups.about = figs.map(f => ({ src: f.querySelector("img").getAttribute("src"), title: f.querySelector("figcaption b").textContent }));
   labels.about = tr("About the School");
   figs.forEach((f, i) => f.addEventListener("click", () => openLb("about", i)));
+}
+
+/* ---------- LAST UPDATE (shown on the home banner): change it whenever new photos, videos or a week are added ---------- */
+const LAST_UPDATE = "2026-12-07";
+{
+  const [y, m, d] = LAST_UPDATE.split("-").map(Number);
+  document.getElementById("last-upd").textContent = `${tr("Last update")}: ${trDate(new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}`;
 }
 
 /* ---------- WEEKLY UPDATES ----------

@@ -32,3 +32,11 @@ AutoCAD Core Console crashes on this DXF, and ezdxf rendering is far too slow. W
 6. Close the copy in AutoCAD without saving: `$doc.Close($false)`.
 
 Left out on purpose: the electrical plans (A84–A88) and the pipe plans A90–A92 contain only empty title blocks. Two duplicate sheets (A28, A29) were also left out.
+
+## share/
+`share-card.html` is the picture shown when the link is shared (1200 × 630). PIL cannot shape Kurdish text, so render it with headless Edge:
+`msedge --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=6000 --screenshot=share.png file:///…/tools/share/share-card.html`, then save it as `img/share.jpg`.
+
+## Mobile film
+After any change to the film, remake the phone copy:
+`ffmpeg -i video/construction-film.mp4 -vf scale=854:480 -c:v libx264 -preset slow -crf 30 -maxrate 700k -bufsize 1400k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart video/construction-film-mobile.mp4`
