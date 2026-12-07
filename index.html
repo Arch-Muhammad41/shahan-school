@@ -363,13 +363,27 @@ html[dir=rtl] .team-row .by{direction:rtl}
 .loc-ph b{color:var(--maroon);font-size:16px}
 .loc-ph small{color:#7a6a5c;font-size:13px}
 .loc-info{display:flex;flex-direction:column;gap:12px}
-/* ===== Phone numbers (side menu only) ===== */
-.d-phones{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:6px}
-.d-phones small{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7f55;margin-bottom:2px}
-.d-phones a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:#f6efe0;transition:background .2s}
-.d-phones a:hover{background:#ead9b8;color:var(--maroon)}
-.d-phones svg{width:18px;height:18px;flex:0 0 auto;color:var(--maroon)}
-html[dir=rtl] .d-phones a span{direction:ltr;unicode-bidi:isolate}
+/* ===== Contact the School (inside About) ===== */
+.ab-contact{margin-top:28px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgba(42,29,34,.06);overflow:hidden}
+.ab-contact summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer}
+.ab-contact summary::-webkit-details-marker{display:none}
+.ab-ci{width:44px;height:44px;border-radius:12px;background:var(--maroon);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ab-ci svg{width:22px;height:22px}
+.ab-contact summary b{flex:1;font-family:Cinzel,serif;font-size:18px;color:var(--maroon)}
+html[dir=rtl] body .ab-contact summary b{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif!important}
+.ab-contact summary i{position:relative;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);flex:0 0 auto;transition:background .25s}
+.ab-contact summary i::before,.ab-contact summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;margin:-.8px 0 0 -5.5px;background:var(--maroon);transition:transform .3s var(--ease)}
+.ab-contact summary i::after{transform:rotate(90deg)}
+.ab-contact[open] summary i{background:var(--maroon);border-color:var(--maroon)}
+.ab-contact[open] summary i::before,.ab-contact[open] summary i::after{background:#fff}
+.ab-contact[open] summary i::after{transform:rotate(0)}
+.ab-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 22px 22px;animation:figIn .35s var(--ease) both}
+.ab-phones a{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 14px;border-radius:12px;background:#f6efe0;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;transition:background .2s,color .2s}
+.ab-phones a:hover{background:var(--maroon);color:#fff}
+.ab-phones a:hover svg{color:#fff}
+.ab-phones svg{width:18px;height:18px;flex:0 0 auto;color:var(--maroon)}
+.ab-phones a span{direction:ltr;unicode-bidi:isolate}
+@media (max-width:700px){.ab-phones{grid-template-columns:1fr}}
 .loc-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .loc-card.main{background:linear-gradient(160deg,var(--maroon),var(--maroon-d));border:0;color:#fff}
 .loc-card small{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7f55;margin-bottom:6px}
@@ -802,12 +816,6 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
     <li><a href="#weekly" class="d-hot" data-t>Weekly Updates</a></li>
     <li><a href="#location" data-t>Location</a></li>
   </ul>
-  <div class="d-phones" aria-label="Phone">
-    <small data-t>Phone</small>
-      <a href="tel:+9647514662313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 466 23 13</span></a>
-      <a href="tel:+9647514442313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 444 23 13</span></a>
-      <a href="tel:+9647510075836"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 0075 836</span></a>
-  </div>
   <p class="d-foot"><span data-t>Shahan Schools &amp; Kindergarten</span><br><span data-t>New Campus · Erbil</span></p>
 </aside>
 <div id="welcome" aria-live="polite" hidden>
@@ -897,6 +905,14 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
         <a class="ab-link" href="#weekly"><span data-t>Weekly Updates</span><i>→</i></a>
       </div>
     </div>
+    <details class="ab-contact">
+      <summary><span class="ab-ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg></span><b data-t>Contact the School</b><i aria-hidden="true"></i></summary>
+      <div class="ab-phones">
+        <a href="tel:+9647514662313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 466 23 13</span></a>
+        <a href="tel:+9647514442313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 444 23 13</span></a>
+        <a href="tel:+9647510075836"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5.5 5.5l1.3-2.1 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><span dir="ltr">0751 0075 836</span></a>
+      </div>
+    </details>
   </section>
 
   <section id="exterior">
@@ -1097,6 +1113,7 @@ const I18N = {
     "Open in Google Maps": "لە Google Maps بیکەرەوە",
     "Weekly Updates": "گۆڕانکارییە هەفتانەکان",
     "Contact": "پەیوەندی",
+    "Contact the School": "پەیوەندی بە قوتابخانەوە",
     "Main entrance": "دەروازەی سەرەکی",
     "Last update": "دوایین نوێکردنەوە",
     "Get in touch with Shahan Schools & Kindergarten": "پەیوەندی بە قوتابخانە و باخچەی ساوایانی شاهانەوە بکە",
@@ -1279,6 +1296,7 @@ const I18N = {
     "Open in Google Maps": "افتح في خرائط Google",
     "Weekly Updates": "التحديثات الأسبوعية",
     "Contact": "اتصل بنا",
+    "Contact the School": "تواصل مع المدرسة",
     "Main entrance": "المدخل الرئيسي",
     "Last update": "آخر تحديث",
     "Get in touch with Shahan Schools & Kindergarten": "تواصل مع مدارس وروضة شاهان",
