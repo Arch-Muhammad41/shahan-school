@@ -734,6 +734,8 @@ html[dir=rtl] .wk-feature:hover .go{transform:scaleX(-1) translateX(3px)}
 .wk-imgs{display:grid;grid-template-columns:repeat(var(--n,1),1fr);gap:3px;background:#fff}
 .wk-imgs img{width:100%;display:block;cursor:zoom-in}
 .wk-rep.multi .wk-imgs img{aspect-ratio:3/4}
+.wk-rep.many .wk-imgs img{aspect-ratio:4/3}
+@media (min-width:700px){.wk-photos.reports .wk-rep.many{grid-column:1/-1}.wk-rep.many .wk-imgs{grid-template-columns:repeat(4,1fr)}.wk-rep.many .wk-imgs img{aspect-ratio:3/4}}
 .wk-photos.reports{grid-template-columns:1fr}
 @media (min-width:700px){.wk-photos.reports{grid-template-columns:repeat(2,1fr)}}
 .wk-photos.reports figcaption{position:relative;padding:14px 16px 16px;font-weight:400}
@@ -2842,6 +2844,29 @@ const WEEKLY = [
       return weekPhotos("w02", [framing, framing, finish, panel]);
     })(),
   },
+  {
+    week: 3, from: "2026-12-06", to: "2026-12-12",
+    title: { en: "Façade cladding and interior works", ku: "داپۆشینی ڕووکار و کارەکانی ناوەوە", ar: "تكسية الواجهات والأعمال الداخلية" },
+    photos: (() => {
+      const cladding = {
+        en: ["Façade cladding", "Aluminium composite panels and their sub-frames going up on the façades."],
+        ku: ["داپۆشینی ڕووکار", "دانانی پانێڵی ئەلەمنیۆم کۆمپۆزیت و چوارچێوەکانیان لەسەر ڕووکارەکان."],
+        ar: ["تكسية الواجهات", "تركيب ألواح الألمنيوم المركّب وهياكلها على الواجهات."] };
+      const ceiling = {
+        en: ["Gypsum ceilings", "Joint finishing and access panels in the classroom ceilings."],
+        ku: ["سەقفی جبس", "تەواوکردنی جومگەکان و دانانی دەرچەی پشکنین لە سەقفی پۆلەکان."],
+        ar: ["الأسقف الجبسية", "معالجة الفواصل وتركيب فتحات الصيانة في أسقف الصفوف."] };
+      const electric = {
+        en: ["Electrical works", "Cables pulled along the trays next to the busbar."],
+        ku: ["کاری کارەبا", "ڕاکێشانی کەیبڵ بە درێژایی ڕێڕەوەکان لە تەنیشت باسبار."],
+        ar: ["الأعمال الكهربائية", "سحب الكابلات على الحوامل بجانب قضبان التوزيع."] };
+      const floor = {
+        en: ["Basement floor works", "Mixing mortar for the basement floor."],
+        ku: ["کاری زەوی ژێرزەمین", "تێکەڵکردنی ماددە بۆ زەوی ژێرزەمین."],
+        ar: ["أعمال أرضية الطابق السفلي", "خلط المونة لأرضية الطابق السفلي."] };
+      return weekPhotos("w03", [cladding, cladding, cladding, cladding, ceiling, electric, floor]);
+    })(),
+  },
 ];
 {
   const box = document.getElementById("weekly-list");
@@ -2869,8 +2894,8 @@ const WEEKLY = [
     });
     reports.forEach((r, ri) => {
       const f = document.createElement("figure");
-      f.className = "wk-rep" + (r.items.length > 1 ? " multi" : "");
-      f.style.setProperty("--n", r.items.length);
+      f.className = "wk-rep" + (r.items.length > 1 ? " multi" : "") + (r.items.length > 2 ? " many" : "");
+      f.style.setProperty("--n", Math.min(r.items.length, 2));   // 3 or more photos: 2 a row
       f.innerHTML = `<div class="wk-imgs">${r.items.map(k => `<img src="${groups[key][k].thumb || groups[key][k].src}" data-k="${k}" alt="${r.cap ? r.cap[0] : tr("Week {n}", { n: w.week }) + " · " + (k + 1)}" loading="lazy">`).join("")}</div>`
         + (r.cap ? `<figcaption><span class="wk-k">${ri + 1}</span><b>${r.cap[0]}</b><p>${r.cap[1]}</p></figcaption>` : "");
       f.querySelectorAll("img").forEach(img => img.addEventListener("click", () => openLb(key, +img.dataset.k)));
