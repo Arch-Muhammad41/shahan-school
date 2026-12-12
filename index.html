@@ -103,7 +103,7 @@ html[dir=rtl] #intro .kinds{font-size:clamp(17px,3.6vw,22px)}
 #intro .enter:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(162,41,72,.4)}
 #intro .enter::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1.5px solid var(--gold-l);opacity:.6}
 #intro .skip{position:absolute;right:18px;bottom:16px;background:none;border:0;color:#8a7a6a;font:12px Inter,sans-serif;letter-spacing:.15em;cursor:pointer;opacity:0;animation:up .6s ease-out 1s forwards}
-#intro .sound-on{display:none!important;position:absolute;left:18px;bottom:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:1.5px solid var(--gold);color:var(--maroon);
+#intro .sound-on{position:absolute;left:18px;bottom:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:1.5px solid var(--gold);color:var(--maroon);
   font:600 12px Inter,sans-serif;letter-spacing:.08em;border-radius:999px;padding:7px 14px 7px 10px;cursor:pointer;opacity:0;animation:up .6s ease-out .8s forwards}
 #intro .sound-on span{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--maroon);color:#fff;align-items:center;justify-content:center;font-size:13px;animation:pulseNote 2s ease-in-out infinite}
 #intro .sound-on.playing{display:none}
@@ -781,7 +781,7 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
     </div>
     <button class="enter up" style="animation-delay:3.1s" data-t>Explore the project</button>
   </div>
-  <button class="sound-on" type="button" aria-label="Play intro music"><span>♪</span> <em data-t style="font-style:normal">Tap for sound</em></button>
+  <button class="sound-on" type="button" aria-label="Play intro sound"><span>♪</span> <em data-t style="font-style:normal">Tap for sound</em></button>
   <button class="skip" data-t>SKIP ›</button>
   <div class="bar"></div>
 </div>
@@ -2022,10 +2022,10 @@ const STAGES = [
     images: photos("s1", 14) },
   { title: "Structure", status: "done", date: "July 2025 – March 2026",
     note: "Foundations, columns, beams and concrete slabs — the load-bearing frame of the school.",
-    images: photos("s2", 57) },
+    images: photos("s2", 83) },
   { title: "Waterproofing & Backfilling", status: "done", date: "September 2025 – May 2026",
     note: "Bitumen waterproofing membrane on the basement walls, protection layer, then backfilling and compacting the soil around the building.",
-    images: photos("wp", 8) },
+    images: photos("wp", 11) },
   { title: "Building Shell Development", status: "current", date: "January – November 2026",
     note: "Developing the school from its structural frame: block walls, partitions, steel roof framing and openings.",
     images: photos("s3", 50) },
@@ -2067,11 +2067,108 @@ const Sound = (() => {
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     return ctx;
   }
-  // No music: the site plays only a short "click" when something is pressed.
-  function playIntro() {}
-  function stopIntro() {}
-  function welcome() {}
-  function markPlaying() {}
+  // ---- intro motion sound: soft and calm (airy breezes + a light crystal chime), no music ----
+  // Timed to the CSS: logo rises 0.2–1.2 s · rings 1.1 & 1.6 · light sweep 1.7 · title 1.9 (+70 ms a letter)
+  // · "Kindergarten – School" 2.1 · tagline 2.3 · credits 2.7 · button 3.1 · curtain when the intro ends.
+  const noise = dur => { const n = Math.floor(ctx.sampleRate * dur), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; };
+  const send = (node, bus, rev = .35) => { node.connect(bus); const r = ctx.createGain(); r.gain.value = rev; node.connect(r); r.connect(wet); };
+  function whoosh(t, dur, f0, f1, vol, bus, q = 1.2) {          // air moving past: band-passed noise sweep with a swell
+    const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise(dur); bp.type = "bandpass"; bp.Q.value = q;
+    bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .75); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(bp).connect(g); send(g, bus); s.start(t); s.stop(t + dur + .02);
+  }
+  function impact(t, vol, bus) {                                // the logo lands: sub drop + soft thud
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine";
+    o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(38, t + .7);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+    o.connect(g); send(g, bus, .5); o.start(t); o.stop(t + 1.2);
+    const s = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), g2 = ctx.createGain();
+    s.buffer = noise(.35); lp.type = "lowpass"; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(120, t + .3);
+    g2.gain.setValueAtTime(vol * .7, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .32);
+    s.connect(lp).connect(g2); send(g2, bus, .5); s.start(t); s.stop(t + .36);
+  }
+  function shimmer(t, dur, vol, bus) {                          // light sweeping over the logo: airy sparkle + tiny pings
+    const s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise(dur); hp.type = "highpass"; hp.frequency.value = 6500;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(hp).connect(g); send(g, bus, .6); s.start(t); s.stop(t + dur + .02);
+    [3520, 4186, 4699, 5274].forEach((f, i) => {
+      const o = ctx.createOscillator(), og = ctx.createGain(), at = t + .06 + i * .09; o.type = "sine"; o.frequency.value = f;
+      og.gain.setValueAtTime(.0001, at); og.gain.exponentialRampToValueAtTime(vol * .5, at + .005); og.gain.exponentialRampToValueAtTime(.0001, at + .35);
+      o.connect(og); send(og, bus, .7); o.start(at); o.stop(at + .4);
+    });
+  }
+  function tick(t, f, vol, bus) {                               // one letter popping in
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "triangle";
+    o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .6, t + .05);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .07);
+    o.connect(g); send(g, bus, .25); o.start(t); o.stop(t + .08);
+  }
+  function breeze(t, dur, c0, c1, vol, bus) {                    // a soft breath of air: low-passed noise, slow swell
+    const s = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise(dur); lp.type = "lowpass"; lp.Q.value = .3;
+    lp.frequency.setValueAtTime(c0, t); lp.frequency.exponentialRampToValueAtTime(c1, t + dur * .6); lp.frequency.exponentialRampToValueAtTime(c0, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .45); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(lp).connect(g); send(g, bus, .5); s.start(t); s.stop(t + dur + .02);
+  }
+  function chime(t, f, vol, bus) {                              // a light crystal chime with a long, soft tail
+    [[1, 1], [2.76, .22], [5.4, .07]].forEach(([m, a]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f * m;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol * a, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 2.8 / m);
+      o.connect(g); send(g, bus, .85); o.start(t); o.stop(t + 2.9);
+    });
+  }
+  function pop(t, vol, bus) {                                   // the button appears
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine";
+    o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(880, t + .09);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
+    o.connect(g); send(g, bus, .4); o.start(t); o.stop(t + .24);
+  }
+  const CUE = [
+    [0.15, (t, b) => breeze(t, 1.3, 350, 1600, .07, b)],                 // logo rises in on a soft breath of air
+    [1.15, (t, b) => chime(t, 1046.5, .05, b)],                           // logo settles: a light crystal chime
+    [1.32, (t, b) => chime(t, 1568, .03, b)],
+    [1.70, (t, b) => shimmer(t, 1.1, .018, b)],                           // light sweep: a faint sparkle
+    [1.90, (t, b) => breeze(t, .9, 500, 2000, .035, b)],                  // title
+    [2.25, (t, b) => breeze(t, .8, 600, 2200, .025, b)],                  // "Kindergarten – School" and tagline
+    [3.10, (t, b) => chime(t, 2093, .018, b)],                            // button
+  ];
+  let waiting = false;
+  const introEnded = () => { const el = document.getElementById("intro"); return !el || el.style.display === "none"; };
+  function playIntro() {
+    if (muted || !ensure() || intro) return;
+    if (ctx.state !== "running") {        // browsers start sound only after a tap: play from that moment on
+      if (!waiting) { waiting = true; ctx.resume().then(() => { waiting = false; if (ctx.state === "running" && !intro && !introEnded()) schedule(); }).catch(() => { waiting = false; }); }
+      return;
+    }
+    schedule();
+  }
+  function schedule() {
+    if (intro) return;
+    const bus = ctx.createGain(); bus.gain.value = 1; bus.connect(dry);
+    const elapsed = Math.max(0, (performance.now() - introT0) / 1000), now = ctx.currentTime + .03;
+    const cues = CUE.slice();
+    cues.forEach(([at, fn]) => { const dt = at - elapsed; if (dt > -.05) fn(now + Math.max(0, dt), bus); });
+    intro = { bus }; markPlaying();
+  }
+  function stopIntro() {                  // curtain: a soft breath of air
+    if (!ctx) return;
+    if (intro) { const t = ctx.currentTime, { bus } = intro; intro = null;
+      bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(0, t + .6); setTimeout(() => bus.disconnect(), 900); }
+    if (muted || ctx.state !== "running") return;
+    const t = ctx.currentTime + .02;
+    breeze(t, 1.1, 1800, 300, .06, dry);
+  }
+  function welcome() { if (!muted && ctx && ctx.state === "running") chime(ctx.currentTime + .35, 1318.5, .025, dry); }
+  function markPlaying() {
+    const b = document.querySelector("#intro .sound-on");
+    if (!b || !ctx) return;
+    if (ctx.state === "running") b.classList.add("playing");
+    else ctx.resume().then(() => { if (ctx.state === "running") b.classList.add("playing"); }).catch(() => {});
+  }
   function click(kind = "tap") {
     if (muted || !ensure()) return;
     const t = ctx.currentTime + .005;
@@ -2098,7 +2195,7 @@ document.getElementById("mute").addEventListener("click", e => { e.stopPropagati
 document.addEventListener("click", e => {
   const el = e.target.closest("a, button, figure");
   if (!el || el.id === "mute" || el.classList.contains("sound-on")) return;
-  if (el.tagName === "FIGURE" || el.closest("#lb")) return;   // images and videos have their own music
+  if (el.tagName === "FIGURE" || el.closest("#lb") || el.closest("#intro")) return;   // images have their own click; the intro has its own sound
   Sound.click(el.classList.contains("hub-card") || el.classList.contains("enter") ? "open" : "tap");
 });
 
@@ -2680,7 +2777,7 @@ const LOCATIONS = {
 }
 
 /* ---------- LAST UPDATE (shown on the home banner): change it whenever new photos, videos or a week are added ---------- */
-const LAST_UPDATE = "2026-12-07";
+const LAST_UPDATE = "2026-12-12";
 {
   const [y, m, d] = LAST_UPDATE.split("-").map(Number);
   document.getElementById("last-upd").textContent = `${tr("Last update")}: ${trDate(new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}`;
