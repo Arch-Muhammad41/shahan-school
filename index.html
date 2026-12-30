@@ -992,7 +992,7 @@ footer button{background:none;border:0;color:var(--maroon);font:600 12px Inter,s
       </div>
       <div class="loc-info">
         <div class="loc-card main" data-loc="newCampus"><small data-t>New Campus</small><b data-t>Opposite Aram Village 2, Erbil, Kurdistan Region, Iraq</b>
-          <em class="loc-soon" id="loc-new-soon" data-t>Map coming soon</em>
+          <em class="loc-soon" id="loc-new-soon" data-t>Approximate area: the school is opposite Aram Village 2</em>
           <a class="hb-btn" id="loc-open" target="_blank" rel="noopener" hidden><span data-t>Open in Google Maps</span></a></div>
         <div class="loc-card" data-loc="firstCampus"><small data-t>First Campus</small><b data-t>Future City, Masif Road, Erbil</b>
           <a class="hb-btn" id="loc-first-open" target="_blank" rel="noopener" hidden><span data-t>Open in Google Maps</span></a></div>
@@ -1111,6 +1111,7 @@ const I18N = {
     "All figures are estimates and may change as the project progresses.": "هەموو ژمارەکان خەمڵێنراون و لەوانەیە لەگەڵ پێشکەوتنی پڕۆژەکە بگۆڕێن.",
     "Where the new campus is being built": "ئەو شوێنەی لقە نوێیەکەی تێدا دروست دەکرێت",
     "Map coming soon": "نەخشە بەم زووانە",
+    "Approximate area: the school is opposite Aram Village 2": "شوێنی نزیکەیی: قوتابخانەکە بەرامبەر ئارام ڤیلێجی 2 ـە",
     "The exact map location will be added here.": "شوێنی ورد لەسەر نەخشە لێرە زیاد دەکرێت.",
     "Open in Google Maps": "لە Google Maps بیکەرەوە",
     "Weekly Updates": "گۆڕانکارییە هەفتانەکان",
@@ -1294,6 +1295,7 @@ const I18N = {
     "All figures are estimates and may change as the project progresses.": "جميع الأرقام تقديرية وقد تتغيّر مع تقدّم المشروع.",
     "Where the new campus is being built": "موقع بناء الفرع الجديد",
     "Map coming soon": "الخريطة قريباً",
+    "Approximate area: the school is opposite Aram Village 2": "موقع تقريبي: المدرسة مقابل آرام فيلج 2",
     "The exact map location will be added here.": "سيُضاف الموقع الدقيق على الخريطة هنا.",
     "Open in Google Maps": "افتح في خرائط Google",
     "Weekly Updates": "التحديثات الأسبوعية",
@@ -2745,7 +2747,7 @@ const sections = [...document.querySelectorAll("#about,#weekly,#exterior,#interi
    and link (the Google Maps share link). The map shows the new campus when it has a position,
    otherwise the first campus; clicking a campus card shows that campus on the map. */
 const LOCATIONS = {
-  newCampus:   { lat: null, lng: null, query: "", link: "" },
+  newCampus:   { lat: null, lng: null, query: "Aram Village 2, Erbil", link: "", approx: true },   // approx: remove it once the exact lat/lng or link is set
   firstCampus: { query: "Shahan Schools & Kindergarten, Pirmam St, Erbil", link: "https://maps.app.goo.gl/kZqv7a82kE3ACfP86" },
 };
 {
@@ -2757,7 +2759,7 @@ const LOCATIONS = {
     const q = where(LOCATIONS[key]);
     if (!q) return false;
     map.innerHTML = `<iframe title="${tr(names[key])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://maps.google.com/maps?q=${q}&z=16&hl=${hl}&output=embed"></iframe><span class="loc-tag">${tr(names[key])}</span>`;
+      src="https://maps.google.com/maps?q=${q}&z=${LOCATIONS[key].approx ? 14 : 16}&hl=${hl}&output=embed"></iframe><span class="loc-tag">${tr(names[key])}</span>`;
     document.querySelectorAll(".loc-card[data-loc]").forEach(c => c.classList.toggle("on", c.dataset.loc === key));
     return true;
   }
@@ -2765,7 +2767,7 @@ const LOCATIONS = {
     const a = document.getElementById(id), l = linkOf(LOCATIONS[k]);
     if (l) { a.href = l; a.hidden = false; }
   });
-  document.getElementById("loc-new-soon").hidden = !!where(LOCATIONS.newCampus);
+  document.getElementById("loc-new-soon").hidden = !LOCATIONS.newCampus.approx;
   document.querySelectorAll(".loc-card[data-loc]").forEach(c => c.addEventListener("click", e => { if (!e.target.closest("a")) showMap(c.dataset.loc); }));
   showMap("newCampus") || showMap("firstCampus");
 }
