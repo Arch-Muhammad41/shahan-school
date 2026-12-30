@@ -735,7 +735,8 @@ html[dir=rtl] .wk-feature:hover .go{transform:scaleX(-1) translateX(3px)}
 .wk-imgs img{width:100%;display:block;cursor:zoom-in}
 .wk-rep.multi .wk-imgs img{aspect-ratio:3/4}
 .wk-rep.many .wk-imgs img{aspect-ratio:4/3}
-@media (min-width:700px){.wk-photos.reports .wk-rep.many{grid-column:1/-1}.wk-rep.many .wk-imgs{grid-template-columns:repeat(4,1fr)}.wk-rep.many .wk-imgs img{aspect-ratio:3/4}}
+@media (min-width:700px){.wk-photos.reports .wk-rep.many{grid-column:1/-1}.wk-rep.many .wk-imgs{grid-template-columns:repeat(4,1fr)}.wk-rep.many .wk-imgs img{aspect-ratio:3/4}.wk-rep.many .wk-imgs:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+@media (max-width:699px){.wk-rep.many .wk-imgs > :nth-child(3):last-child{grid-column:1/-1}}
 .wk-photos.reports{grid-template-columns:1fr}
 @media (min-width:700px){.wk-photos.reports{grid-template-columns:repeat(2,1fr)}}
 .wk-photos.reports figcaption{position:relative;padding:14px 16px 16px;font-weight:400}
@@ -1208,7 +1209,7 @@ const I18N = {
     "Site Preparation & Foundations": "ئامادەکردنی سایت و بناغە", "Basement & Ground Floor": "ژێرزەمین و نهۆمی زەوی",
     "The Frame Rises": "بەرزبوونەوەی چوارچێوە", "Walls, Services & Façade": "دیوار، خزمەتگوزارییەکان و ڕووکار",
     "Finishes & Building Services": "تەواوکاری و خزمەتگوزارییەکانی بینا",
-    "Façade Cladding & Floor Screed": "ڕووپۆشی ڕووکار و ڕشتنی زەوی",
+    "Façade Cladding & Floor Screed": "داپۆشینی ڕووکار و ڕشتنی زەوی",
     // cost phases
     "Site Preparation & Earthworks": "ئامادەکردنی سایت و کاری خۆڵ", "Foundations & Basement": "بناغە و ژێرزەمین",
     "Superstructure — Columns, Beams & Slabs": "ستراکچەری سەرەوە — کۆڵەکە، بیم و سلاب", "Masonry & Building Shell": "بلۆک و بیناکە",
@@ -2888,6 +2889,75 @@ const WEEKLY = [
         ku: ["کاری زەوی ژێرزەمین", "تێکەڵکردنی ماددە بۆ زەوی ژێرزەمین."],
         ar: ["أعمال أرضية الطابق السفلي", "خلط المونة لأرضية الطابق السفلي."] };
       return weekPhotos("w03", [cladding, cladding, cladding, cladding, ceiling, electric, floor]);
+    })(),
+  },
+  {
+    week: 4, from: "2026-12-13", to: "2026-12-19",
+    title: { en: "Façade cladding progress", ku: "بەرەوپێشچوونی داپۆشینی ڕووکار", ar: "تقدّم تكسية الواجهات" },
+    photos: (() => {
+      const cladding = {
+        en: ["Façade cladding", "Cladding panels and the vertical aluminium elements on the façades."],
+        ku: ["داپۆشینی ڕووکار", "پانێڵی داپۆشین و پارچە ستوونییە ئەلەمنیۆمەکان لەسەر ڕووکارەکان."],
+        ar: ["تكسية الواجهات", "ألواح التكسية والعناصر العمودية من الألمنيوم على الواجهات."] };
+      const frame = {
+        en: ["Cladding sub-frame", "Metal sub-frame fixed to the walls, ready for the cladding panels."],
+        ku: ["چوارچێوەی داپۆشین", "چوارچێوەی کانزایی لەسەر دیوارەکان، ئامادە بۆ پانێڵی داپۆشین."],
+        ar: ["هيكل التكسية", "هيكل معدني مثبّت على الجدران، جاهز لألواح التكسية."] };
+      const render = {
+        en: ["Exterior wall finishing", "Finishing coat on the ground-floor walls between the windows."],
+        ku: ["تەواوکاری دیواری دەرەوە", "چینی تەواوکاری لەسەر دیوارەکانی نهۆمی زەوی لە نێوان پەنجەرەکان."],
+        ar: ["تشطيب الجدران الخارجية", "طبقة التشطيب على جدران الطابق الأرضي بين النوافذ."] };
+      return weekPhotos("w04", [cladding, cladding, cladding, cladding, frame, render]);
+    })(),
+  },
+  {
+    week: 5, from: "2026-12-20", to: "2026-12-26",
+    title: { en: "Floors, ceilings and windows", ku: "زەوی، سەقف و پەنجەرە", ar: "الأرضيات والأسقف والنوافذ" },
+    photos: (() => {
+      const tiles = {
+        en: ["Floor tiling", "Large-format floor tiles laid with levelling clips."],
+        ku: ["کاشی زەوی", "دانانی کاشی گەورەی زەوی بە گیرەی ڕێککردنەوە."],
+        ar: ["بلاط الأرضيات", "تركيب بلاط أرضيات كبير الحجم باستخدام مشابك التسوية."] };
+      const screed = {
+        en: ["Floor screed", "Screed pumped and levelled in the rooms and the corridor."],
+        ku: ["ڕشتنی زەوی", "ڕشتن و ڕێککردنەوەی زەوی ژوورەکان و ڕاڕەوەکە بە پەمپ."],
+        ar: ["صبّ الأرضيات", "ضخّ طبقة الأرضية وتسويتها في الغرف والممر."] };
+      const ceiling = {
+        en: ["Decorative gypsum ceiling", "Coffered gypsum ceiling, with openings for the AC units and lights."],
+        ku: ["سەقفی جبسی دیکۆری", "سەقفی جبسی چوارگۆشەیی قووڵ، لەگەڵ شوێنی فێنککەرەوە و ڕووناکی."],
+        ar: ["سقف جبسي زخرفي", "سقف جبسي بمربعات غائرة، مع فتحات للتكييف والإنارة."] };
+      const windows = {
+        en: ["Aluminium windows", "Fitting the glazed panels into the aluminium window frames."],
+        ku: ["پەنجەرەی ئەلەمنیۆم", "دانانی پارچە شووشەییەکان لە چوارچێوەی پەنجەرە ئەلەمنیۆمەکان."],
+        ar: ["نوافذ الألمنيوم", "تركيب الأجزاء الزجاجية في إطارات نوافذ الألمنيوم."] };
+      return weekPhotos("w05", [tiles, tiles, tiles, screed, screed, screed, ceiling, windows]);
+    })(),
+  },
+  {
+    week: 6, from: "2026-12-27", to: "2026-12-31",
+    title: { en: "Cladding, plastering and pipework", ku: "داپۆشین، لەبخ و بۆڕی", ar: "التكسية واللياسة والأنابيب" },
+    photos: (() => {
+      const cladding = {
+        en: ["Façade cladding", "Cladding panels going up on the sub-frame above the passage."],
+        ku: ["داپۆشینی ڕووکار", "دانانی پانێڵی داپۆشین لەسەر چوارچێوەکە، لە سەرووی ڕێڕەوەکە."],
+        ar: ["تكسية الواجهات", "تركيب ألواح التكسية على الهيكل فوق الممر."] };
+      const render = {
+        en: ["Exterior wall finishing", "Finishing coat on the side façade, from the scaffolding."],
+        ku: ["تەواوکاری دیواری دەرەوە", "چینی تەواوکاری لەسەر ڕووکاری لاتەنیشت، لەسەر سکافۆڵد."],
+        ar: ["تشطيب الجدران الخارجية", "طبقة التشطيب على الواجهة الجانبية من السقالات."] };
+      const outer = {
+        en: ["Outdoor wall plastering", "Cement plaster on the outdoor concrete wall."],
+        ku: ["لەبخی دیواری دەرەوەی بینا", "لەبخی چیمەنتۆ لەسەر دیوارە کۆنکرێتییەکەی دەرەوە."],
+        ar: ["لياسة الجدار الخارجي", "لياسة إسمنتية على الجدار الخرساني الخارجي."] };
+      const plaster = {
+        en: ["Interior plastering", "Cement plaster on an interior wall."],
+        ku: ["لەبخی ناوەوە", "لەبخی چیمەنتۆ لەسەر دیواری ناوەوە."],
+        ar: ["اللياسة الداخلية", "لياسة إسمنتية على جدار داخلي."] };
+      const pipes = {
+        en: ["Pipe welding", "Welding the red pipes under the ceiling, beside the cable trays."],
+        ku: ["لەحیمی بۆڕی", "لەحیمکردنی بۆڕییە سوورەکانی ژێر سەقف، لە تەنیشت ڕێڕەوی کەیبڵەکان."],
+        ar: ["لحام الأنابيب", "لحام الأنابيب الحمراء تحت السقف بجانب حوامل الكابلات."] };
+      return weekPhotos("w06", [cladding, render, outer, plaster, pipes]);
     })(),
   },
 ];
